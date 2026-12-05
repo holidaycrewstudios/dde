@@ -1,0 +1,30 @@
+
+name: Build Dolby Plugins
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install CMake
+        uses: lukka/get-cmake@latest
+
+      - name: Configure x64 build
+        run: cmake -S plugins -B build -A x64
+
+      - name: Compile Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload build output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HCS-Dolby-Build
+          path: build/
+          if-no-files-found: warn
