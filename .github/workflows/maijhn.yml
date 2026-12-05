@@ -1,0 +1,26 @@
+
+name: Inspect Dolby Build Instructions
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download Dolby source
+        run: git clone --depth 1 https://github.com/DolbyLaboratories/dolby-encoding-engine.git DolbySource
+
+      - name: Inspect build instructions
+        shell: pwsh
+        run: |
+          Write-Host "=== BUILDING INSTRUCTIONS ==="
+          Get-Content DolbySource/plugins/BUILDING.md
+
+          Write-Host "=== PLUGIN CMAKE FILES ==="
+          Get-ChildItem DolbySource/plugins -Filter CMakeLists.txt -Recurse |
+            ForEach-Object {
+              Write-Host "FILE: $($_.FullName)"
+              Get-Content $_.FullName
+            }
