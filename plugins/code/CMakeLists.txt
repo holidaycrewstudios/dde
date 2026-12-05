@@ -1,0 +1,13 @@
+if(APPLE)
+    set(CMAKE_INSTALL_RPATH "@loader_path")
+    set(CMAKE_INSTALL_NAME_DIR "@loader_path")
+elseif(UNIX)
+    set(CMAKE_INSTALL_RPATH "$ORIGIN")
+endif()
+
+add_subdirectory(api)
+add_subdirectory(common)
+add_subdirectory(hevc_enc)
+add_subdirectory(image_transformer)
+add_subdirectory(j2k_dec)
+add_subdirectory(tiff_dec)
